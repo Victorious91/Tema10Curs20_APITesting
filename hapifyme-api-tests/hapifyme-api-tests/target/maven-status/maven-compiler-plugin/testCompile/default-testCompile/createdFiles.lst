@@ -1,0 +1,13 @@
+com\hapifyme\api\models\LoginRequest.class
+com\hapifyme\api\models\UpdateProfileRequest.class
+com\hapifyme\api\models\RegisterRequest.class
+com\hapifyme\api\utils\ApiPoller.class
+com\hapifyme\api\models\ProfileResponse.class
+com\hapifyme\api\models\ApiResponse.class
+com\hapifyme\api\utils\DataGenerator.class
+com\hapifyme\api\client\UserApiClient.class
+com\hapifyme\api\tests\UserLifecycleTest.class
+com\hapifyme\api\models\LoginResponse.class
+com\hapifyme\api\models\RegisterResponse.class
+com\hapifyme\api\models\TokenResponse.class
+com\hapifyme\api\utils\ConfigManager.class

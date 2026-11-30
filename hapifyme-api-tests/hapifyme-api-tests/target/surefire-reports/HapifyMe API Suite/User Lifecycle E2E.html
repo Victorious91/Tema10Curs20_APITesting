@@ -1,0 +1,125 @@
+<html>
+<head>
+<title>TestNG:  User Lifecycle E2E</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>User Lifecycle E2E</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>9/0/0</td>
+</tr><tr>
+<td>Started on:</td><td>Mon Nov 30 02:04:19 EET 2026</td>
+</tr>
+<tr><td>Total time:</td><td>3 seconds (3264 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-passed'>
+<tr><td colspan='4' align='center'><b>PASSED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td><b>Attribute(s)</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step03_confirmEmail()'><b>step03_confirmEmail</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: GET /user/confirm_email.php?token=... -> cont activat</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step06_updateProfile()'><b>step06_updateProfile</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: PUT /user/update_profile.php -> 200, prenumele se schimba</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step07_deleteProfile()'><b>step07_deleteProfile</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: DELETE /user/delete_profile.php cu Bearer token -> 200</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step08_profileNotFoundAfterDelete()'><b>step08_profileNotFoundAfterDelete</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: Negative: get_profile dupa delete -> status=error, 'User not found.' (HTTP 200)</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step09_loginFailsAfterDelete()'><b>step09_loginFailsAfterDelete</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: Negative (optional): login dupa delete -> 401</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step02_waitForConfirmationToken()'><b>step02_waitForConfirmationToken</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: Awaitility: asteapta confirmation_token pe /user/retrieve_token.php</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step04_login()'><b>step04_login</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: POST /user/login.php cu username (nu email) -> Bearer token</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step05_getProfileAndValidate()'><b>step05_getProfileAndValidate</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: GET /user/get_profile.php?user_id=... -> datele corespund cu register</td>
+<td></td>
+<td>0</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+<tr>
+<td title='com.hapifyme.api.tests.UserLifecycleTest.step01_registerUser()'><b>step01_registerUser</b><br>Test class: com.hapifyme.api.tests.UserLifecycleTest<br>Test method: POST /user/register.php -> 201, extrage api_key, user_id si username</td>
+<td></td>
+<td>1</td>
+<td>com.hapifyme.api.tests.UserLifecycleTest@479d31f3</td></tr>
+</table><p>
+</body>
+</html>

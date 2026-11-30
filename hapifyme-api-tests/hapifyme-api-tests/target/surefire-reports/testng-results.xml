@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="9" passed="9" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-11-30T02:04:19 EET" name="HapifyMe API Suite" finished-at="2026-11-30T02:04:22 EET" duration-ms="3264">
+    <groups>
+    </groups>
+    <test started-at="2026-11-30T02:04:19 EET" name="User Lifecycle E2E" finished-at="2026-11-30T02:04:22 EET" duration-ms="3264">
+      <class name="com.hapifyme.api.tests.UserLifecycleTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:19 EET" name="setUp" finished-at="2026-11-30T02:04:19 EET" duration-ms="512" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="step01_registerUser()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:19 EET" name="step01_registerUser" description="POST /user/register.php -&gt; 201, extrage api_key, user_id si username" finished-at="2026-11-30T02:04:21 EET" duration-ms="1613" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step01_registerUser -->
+        <test-method signature="step02_waitForConfirmationToken()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:21 EET" name="step02_waitForConfirmationToken" description="Awaitility: asteapta confirmation_token pe /user/retrieve_token.php" finished-at="2026-11-30T02:04:21 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step01_registerUser" duration-ms="94" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step02_waitForConfirmationToken -->
+        <test-method signature="step03_confirmEmail()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:21 EET" name="step03_confirmEmail" description="GET /user/confirm_email.php?token=... -&gt; cont activat" finished-at="2026-11-30T02:04:21 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step02_waitForConfirmationToken" duration-ms="66" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step03_confirmEmail -->
+        <test-method signature="step04_login()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:21 EET" name="step04_login" description="POST /user/login.php cu username (nu email) -&gt; Bearer token" finished-at="2026-11-30T02:04:21 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step03_confirmEmail" duration-ms="161" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step04_login -->
+        <test-method signature="step05_getProfileAndValidate()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:21 EET" name="step05_getProfileAndValidate" description="GET /user/get_profile.php?user_id=... -&gt; datele corespund cu register" finished-at="2026-11-30T02:04:22 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step04_login" duration-ms="418" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step05_getProfileAndValidate -->
+        <test-method signature="step06_updateProfile()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:22 EET" name="step06_updateProfile" description="PUT /user/update_profile.php -&gt; 200, prenumele se schimba" finished-at="2026-11-30T02:04:22 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step05_getProfileAndValidate" duration-ms="159" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step06_updateProfile -->
+        <test-method signature="step07_deleteProfile()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:22 EET" name="step07_deleteProfile" description="DELETE /user/delete_profile.php cu Bearer token -&gt; 200" finished-at="2026-11-30T02:04:22 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step06_updateProfile" duration-ms="75" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step07_deleteProfile -->
+        <test-method signature="step08_profileNotFoundAfterDelete()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:22 EET" name="step08_profileNotFoundAfterDelete" description="Negative: get_profile dupa delete -&gt; status=error, &#039;User not found.&#039; (HTTP 200)" finished-at="2026-11-30T02:04:22 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step07_deleteProfile" duration-ms="68" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step08_profileNotFoundAfterDelete -->
+        <test-method signature="step09_loginFailsAfterDelete()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:22 EET" name="step09_loginFailsAfterDelete" description="Negative (optional): login dupa delete -&gt; 401" finished-at="2026-11-30T02:04:22 EET" depends-on-methods="com.hapifyme.api.tests.UserLifecycleTest.step07_deleteProfile" duration-ms="65" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- step09_loginFailsAfterDelete -->
+        <test-method is-config="true" signature="cleanUp()[pri:0, instance:com.hapifyme.api.tests.UserLifecycleTest@479d31f3]" started-at="2026-11-30T02:04:22 EET" name="cleanUp" finished-at="2026-11-30T02:04:22 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanUp -->
+      </class> <!-- com.hapifyme.api.tests.UserLifecycleTest -->
+    </test> <!-- User Lifecycle E2E -->
+  </suite> <!-- HapifyMe API Suite -->
+</testng-results>
